@@ -1,0 +1,18 @@
+# Le pipeline de préparation : ce qu'il lit, où il écrit
+
+[input]
+warehouse = "../atelier1/var/warehouse.duckdb"     # la sortie de l'atelier 1, en lecture seule
+
+[output]
+database = "var/clean.duckdb"
+
+[publication]
+max_reject_rate = 0.10       # au-delà de 10 % de lignes en quarantaine, le lot n'est pas publié
+min_volume_ratio = 0.5       # un lot deux fois plus petit que d'habitude n'est pas publié
+max_volume_ratio = 1.5       # ni un lot moitié plus gros que d'habitude
+
+[publication.max_age_days]
+bam = 4
+hcp_note = 92
+hcp_cpi = 365
+worldbank = 730
